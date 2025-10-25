@@ -1,0 +1,238 @@
+Welcome to the F. wiki!
+
+
+"""
+irt_multilayer_circuit.py
+Multi-layer circuit simulator + visualizer for IRT Cipher Cash Flow
+Author: assistant (adapt for Felicia Ann Kelley system)
+Requirements:
+    pip install networkx matplotlib
+Run:
+    python irt_multilayer_circuit.py
+"""
+
+import hashlib
+import json
+import math
+import random
+import networkx as nx
+import matplotlib.pyplot as plt
+
+# -------------------------
+# CONFIGURATION
+# -------------------------
+GENESIS_TXID = "b6f6991d02d64f9f7f8b5d3c6c30f8b8e5f5d5f1e2c3c31d03c4f1cde9d9c5f1"
+CHANNELS = [7, 8, 9, 10, 11]
+LAYER_ORDER = ["block", "decoder", "channel", "aggregator", "visual"]
+INITIAL_SEED_FUNDS = 1000.0   # starting funds injected into Genesis (units)
+REINVEST_RATE = 0.20          # fraction reinvested each step from aggregator
+PLATFORM_FEES_RATE = 0.05     # fees subtracted at each channel
+N_STEPS = 8                   # simulation time steps
+
+# Colors by layer (hex)
+LAYER_COLORS = {
+    "block": "#00FFFF",      # cyan
+    "decoder": "#88FFFF",    # lighter cyan
+    "channel": "#FFD580",    # gold-ish for channels
+    "aggregator": "#C0C0C0", # silver
+    "visual": "#00A86B"      # emerald-green-ish
+}
+
+# Map channels to cash flow names
+CHANNEL_FLOW_NAMES = {
+    7: "AI Microtool Sales",
+    8: "Affiliate Revenue",
+    9: "Digital Asset Sales",
+    10: "Crypto Yield / Staking",
+    11: "Reinvestment Engine"
+}
+
+# -------------------------
+# UTILITIES: cipher -> numeric signature
+# -------------------------
+def derive_channel_hash(txid: str, channel: int) -> str:
+    """Deterministic 32-byte hex from txid & channel"""
+    seed = f"{txid}:{channel}".encode("utf-8")
+    return hashlib.sha256(seed).hexdigest()
+
+def cipher_numeric_signature(chan_hash: str, modulus: int = 65535) -> float:
+    """Map hash -> numeric in [0, modulus) then scaled to small signature"""
+    n = int(chan_hash[:16], 16)  # use first 16 hex chars -> int
+    return (n % modulus) / modulus  # value in [0,1)
+
+# -------------------------
+# BUILD MULTI-LAYER CIRCUIT (NetworkX DiGraph)
+# -------------------------
+def build_circuit(txid: str):
+    G = nx.DiGraph()
+    # Add genesis (block) node
+    G.add_node("GENESIS", layer="block", funds=INITIAL_SEED_FUNDS, meta={"txid": txid})
+
+    # Add decoder node
+    G.add_node("DECODER", layer="decoder", funds=0.0)
+    G.add_edge("GENESIS", "DECODER", weight=1.0)
+
+    # Add channels (layer 'channel')
+    for ch in CHANNELS:
+        node = f"CH_{ch}"
+        ch_hash = derive_channel_hash(txid, ch)
+        sig = cipher_numeric_signature(ch_hash)
+        label = {"channel": ch, "hash": ch_hash, "signature": sig, "name": CHANNEL_FLOW_NAMES.get(ch, f"chan_{ch}")}
+        G.add_node(node, layer="channel", funds=0.0, meta=label)
+        # Decoder distributes equally to channels initially
+        G.add_edge("DECODER", node, weight=1.0/len(CHANNELS))
+
+    # Aggregator (yield / reinvest)
+    G.add_node("AGGREGATOR", layer="aggregator", funds=0.0)
+    for ch in CHANNELS:
+        G.add_edge(f"CH_{ch}", "AGGREGATOR", weight=1.0)
+
+    # Visual/Output node (final artwork/record)
+    G.add_node("VISUAL_OUTPUT", layer="visual", funds=0.0)
+    G.add_edge("AGGREGATOR", "VISUAL_OUTPUT", weight=1.0)
+
+    return G
+
+# -------------------------
+# SIMULATION: propagate funds for N steps
+# -------------------------
+def step_propagate(G: nx.DiGraph, reinvest_rate=REINVEST_RATE, fees_rate=PLATFORM_FEES_RATE):
+    """
+    1) Genesis sends its funds to Decoder (all)
+    2) Decoder distributes to channels based on edge weights
+    3) Channels take fees and send net to Aggregator
+    4) Aggregator sends a portion to VISUAL_OUTPUT, reinvests the rest back to GENESIS (or DECODER)
+    """
+    # 1) Move GENESIS -> DECODER
+    genesis_amount = G.nodes["GENESIS"]["funds"]
+    if genesis_amount > 0:
+        # send everything to decoder
+        G.nodes["DECODER"]["funds"] += genesis_amount
+        G.nodes["GENESIS"]["funds"] = 0.0
+
+    # 2) Decoder -> Channels (split by edge weight)
+    dec_funds = G.nodes["DECODER"]["funds"]
+    if dec_funds > 0:
+        out_edges = list(G.out_edges("DECODER", data=True))
+        total_weight = sum(e[2].get("weight", 1.0) for e in out_edges) or 1.0
+        for _, tgt, edata in out_edges:
+            w = edata.get("weight", 1.0)
+            amount = dec_funds * (w / total_weight)
+            G.nodes[tgt]["funds"] += amount
+        G.nodes["DECODER"]["funds"] = 0.0
+
+    # 3) Channels -> Aggregator (apply fees & channel signature adjustment)
+    for ch in CHANNELS:
+        node = f"CH_{ch}"
+        amt = G.nodes[node]["funds"]
+        if amt <= 0:
+            continue
+        # channel-specific multiplier from cipher signature (gives channel bias)
+        sig = G.nodes[node]["meta"]["signature"]
+        # bias: channels with higher signature get slightly more conversion (simulate market fit)
+        bias_multiplier = 0.8 + (sig * 0.6)  # range roughly [0.8,1.4)
+        # platform fees
+        fees = amt * fees_rate
+        net = (amt - fees) * bias_multiplier
+        G.nodes[node]["funds"] = 0.0
+        G.nodes["AGGREGATOR"]["funds"] += net
+
+    # 4) Aggregator -> Visual + Reinvest
+    agg_amt = G.nodes["AGGREGATOR"]["funds"]
+    if agg_amt > 0:
+        to_visual = agg_amt * (1.0 - reinvest_rate)
+        to_reinvest = agg_amt * reinvest_rate
+        # send to visual
+        G.nodes["VISUAL_OUTPUT"]["funds"] += to_visual
+        # reinvest back to genesis (simulate growth + fees)
+        G.nodes["GENESIS"]["funds"] += to_reinvest
+        G.nodes["AGGREGATOR"]["funds"] = 0.0
+
+# -------------------------
+# FULL SIMULATION RUN
+# -------------------------
+def run_simulation(G: nx.DiGraph, steps=N_STEPS, verbose=True):
+    history = []
+    if verbose:
+        print("Starting simulation with initial funds:", INITIAL_SEED_FUNDS)
+    for t in range(steps):
+        # optionally inject tiny random external inflows into GENESIS to simulate new sales
+        external_inflow = random.choice([0.0, 0.0, 0.0, 50.0])  # occasional boost
+        if external_inflow:
+            G.nodes["GENESIS"]["funds"] += external_inflow
+            if verbose:
+                print(f"[t={t}] external inflow to GENESIS: {external_inflow:.2f}")
+        step_propagate(G)
+        # save snapshot
+        snapshot = {n: {"funds": round(G.nodes[n].get("funds", 0.0), 6), "layer": G.nodes[n].get("layer")} for n in G.nodes()}
+        history.append(snapshot)
+        if verbose:
+            vals = ", ".join(f"{n}:{snapshot[n]['funds']:.2f}" for n in snapshot)
+            print(f"[t={t}] {vals}")
+    return history
+
+# -------------------------
+# VISUALIZATION: layered positions
+# -------------------------
+def layered_layout(G: nx.DiGraph):
+    """
+    Create deterministic positions separated by layers vertically.
+    Each layer is assigned a fixed y; nodes in layer spaced horizontally.
+    """
+    layers = LAYER_ORDER
+    layer_nodes = {lay: [n for n, d in G.nodes(data=True) if d.get("layer") == lay] for lay in layers}
+    positions = {}
+    width = 1.0
+    for i, lay in enumerate(layers):
+        nodes = layer_nodes.get(lay, [])
+        if not nodes:
+            continue
+        y = 1.0 - (i * 0.18)  # vertical spacing
+        spacing = width / (len(nodes) + 1)
+        for j, node in enumerate(sorted(nodes)):
+            x = spacing * (j + 1)
+            positions[node] = (x, y)
+    return positions
+
+def draw_graph(G: nx.DiGraph, title="IRT Multi-layer Circuit"):
+    pos = layered_layout(G)
+    # node sizes proportional to funds (min size + scale)
+    funds_vals = [G.nodes[n].get("funds", 0.0) for n in G.nodes()]
+    max_f = max(funds_vals) if funds_vals else 1.0
+    node_sizes = [200 + (f / (max_f or 1.0)) * 2200 for f in funds_vals]
+
+    node_colors = [LAYER_COLORS.get(G.nodes[n].get("layer"), "#AAAAAA") for n in G.nodes()]
+    labels = {n: f"{n}\n{round(G.nodes[n].get('funds',0.0),2)}" for n in G.nodes()}
+
+    plt.figure(figsize=(12, 6))
+    nx.draw_networkx_edges(G, pos, arrowsize=12, arrowstyle='-|>', width=1.5, alpha=0.7)
+    nx.draw_networkx_nodes(G, pos, node_color=node_colors, node_size=node_sizes, edgecolors='black')
+    nx.draw_networkx_labels(G, pos, labels=labels, font_size=8)
+    plt.title(title, fontsize=14, fontweight='bold')
+    plt.axis("off")
+    plt.tight_layout()
+    plt.show()
+
+# -------------------------
+# EXPORT state to JSON
+# -------------------------
+def export_state_json(G: nx.DiGraph, history, filename="irt_circuit_state.json"):
+    export = {
+        "nodes": {n: {"layer": G.nodes[n].get("layer"),
+                      "funds": G.nodes[n].get("funds"),
+                      "meta": G.nodes[n].get("meta", {})} for n in G.nodes()},
+        "edges": [{ "source": u, "target": v, "weight": d.get("weight", 1.0)} for u,v,d in G.edges(data=True)],
+        "history": history
+    }
+    with open(filename, "w") as f:
+        json.dump(export, f, indent=2)
+    print("Exported state to", filename)
+
+# -------------------------
+# MAIN
+# -------------------------
+if __name__ == "__main__":
+    circuit = build_circuit(GENESIS_TXID)
+    hist = run_simulation(circuit, steps=N_STEPS, verbose=True)
+    draw_graph(circuit, title="IRT Cipher Multi-layer Circuit (final state)")
+    export_state_json(circuit, hist)
