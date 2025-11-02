@@ -33,4 +33,74 @@
 
 ## Personal Identifiers & Signature
 
-**Full Name**
+**Signature Phrase**
+
+
+---
+
+## Blockchain Data (by protocol)
+
+<details>
+<summary>Bitcoin</summary>
+
+- **Addresses (list / masked)**:
+  - `<<PLACEHOLDER_BTC_ADDRESS_1>>`  
+  - `<<PLACEHOLDER_BTC_ADDRESS_2>>`
+
+- **TXIDs**:
+  - `<<PLACEHOLDER_BTC_TXID_1>>`  
+  - `<<PLACEHOLDER_BTC_TXID_2>>`
+
+- **Notes**: `<<PLACEHOLDER_BTC_NOTES>>`
+
+</details>
+
+<details>
+<summary>Dogecoin</summary>
+
+- **Addresses**: `<<PLACEHOLDER_DOGE_ADDRESS>>`  
+- **TXIDs / Blocks**: `<<PLACEHOLDER_DOGE_TXID_OR_BLOCK>>`  
+- **Notes**: `<<PLACEHOLDER_DOGE_NOTES>>`
+
+</details>
+
+<details>
+<summary>Ethereum / ERC-20 / TRC-20</summary>
+
+- **Addresses**: `<<PLACEHOLDER_ETH_ADDRESS>>`  
+- **Tx / Contract Hashes**: `<<PLACEHOLDER_ETH_TX_OR_CONTRACT_HASH>>`  
+- **Notes**: `<<PLACEHOLDER_ETH_NOTES>>`
+
+</details>
+
+<details>
+<summary>Other Protocols (Litecoin, Dash, BSV, BTG, Stratis, Lisk, XRP/XLM)</summary>
+
+- Address: `<<PLACEHOLDER_ADDRESS>>`  
+- TXID: `<<PLACEHOLDER_TXID>>`  
+- Notes: `<<PLACEHOLDER_NOTES>>`
+
+</details>
+
+---
+
+## Cipher Layers & Equations
+
+<details>
+<summary>Layers & Transforms</summary>
+
+- `ChaCha20` : `<<PLACEHOLDER_NOTE_CHA_CHA>>`  
+- `Kandan` : `<<PLACEHOLDER_NOTE_KANDAN>>`  
+- `Harmony` : `<<PLACEHOLDER_NOTE_HARMONY>>`  
+- `Little-endian` : `<<PLACEHOLDER_LE_NOTE>>`  
+- `Noir / Eclipse map` : `<<PLACEHOLDER_NOIR_NOTE>>`
+
+</details>
+
+<details>
+<summary>Example Equations</summary>
+
+```text
+Equation 1: (√256)^(8/16) = <<PLACEHOLDER_RESULT>>
+TXID_hash = SHA256(address + mempool_data + greenfield + uncle_block)
+Noir_hash = ChaCha20(LittleEndian(EclipseMap(TXID_hash)))
