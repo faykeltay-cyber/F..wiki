@@ -1,0 +1,519 @@
+# Felicia Kelley — Data & Calculations Archive (Public / Masked)
+
+> All sensitive fields are masked. Expand locally or in private repo to insert real values.  
+
+---
+
+## Table of Contents
+
+- [Metadata](#metadata)  
+- [Personal Identifiers & Signature](#personal-identifiers--signature)  
+- [Blockchain Data (by protocol)](#blockchain-data-by-protocol)  
+- [Cipher Layers & Equations](#cipher-layers--equations)  
+- [Wallets & Signing Templates](#wallets--signing-templates)  
+- [Signed Messages JSON Template](#signed-messages-json-template)  
+- [MD5 / Hashing Examples & Workflow](#md5--hashing-examples--workflow)  
+- [Data Maps & Processing Pipelines](#data-maps--processing-pipelines)  
+- [Notes & Observations](#notes--observations)  
+- [Future Integration / Export Instructions](#future-integration--export-instructions)  
+- [Security & Storage Recommendations](#security--storage-recommendations)
+
+---
+
+## Metadata
+
+| Field | Value |
+|-------|-------|
+| Document created | `<<DATE_CREATED_YYYY-MM-DD>>` |
+| Compiled from | Past conversation logs / personal notes |
+| Owner | `Felicia Ann Kelley` |
+
+---
+
+## Personal Identifiers & Signature
+
+<details>
+<summary>View Masked Name & Signature</summary>
+
+**Full Name**: `F**** K*****`  
+**Signature Phrase**: `As long as they are happy I am too. I love my little family — F**** K*****`  
+**Local Signing Reference / Nonce**: `m*******y.btc.pool`
+
+</details>
+
+---
+
+## Blockchain Data (by protocol)
+
+<details>
+<summary>Bitcoin (Masked)</summary>
+
+- **Addresses**:  
+  - `1Abcde****Zyx123`  
+  - `1Qwert****Asdf56`
+- **TXIDs**:  
+  - `b6f6991d****9d9c5f1`  
+  - `a1b2c3d4****e5f6g7h8`
+- **Notes**: TXIDs referenced in Noir pipeline v2
+
+</details>
+
+<details>
+<summary>Dogecoin (Masked)</summary>
+
+- **Addresses**: `DAbcde****Zyx123`  
+- **TXIDs / Blocks**: `Block 65535 / d6f7e8****c9a0b1`  
+- **Notes**: Used in mempool calculation
+
+</details>
+
+<details>
+<summary>Ethereum / ERC-20 / TRC-20 (Masked)</summary>
+
+- **Addresses**: `0xAbcd****1234`  
+- **Tx / Contract Hashes**: `0xa1b2c3****e4f5g6`  
+- **Notes**: Used for multi-chain cipher mapping
+
+</details>
+
+<details>
+<summary>Other Protocols (Litecoin, Dash, BSV, BTG, Stratis, Lisk, XRP/XLM)</summary>
+
+- Address: `L****Z123`  
+- TXID: `e1f2g3****h4i5j6`  
+- Notes: Cipher & mempool integration
+
+</details>
+
+---
+
+## Cipher Layers & Equations
+
+<details>
+<summary>View Cipher Layers</summary>
+
+- `ChaCha20` : Masked Key / Example  
+- `Kandan` : Masked Key / Example  
+- `Harmony` : Masked Key / Example  
+- `Little-endian` : Example only  
+- `Noir / Eclipse map` : Pipeline example
+
+</details>
+
+<details>
+<summary>View Example Equations</summary>
+
+```text
+Equation 1: (√256)^(8/16) = <<MASKED_RESULT>>
+TXID_hash = SHA256(address + mempool_data + greenfield + uncle_block)
+Noir_hash = ChaCha20(LittleEndian(EclipseMap(TXID_hash)))`+<div class="codepen" data-height="300" data-default-tab="result" data-slug-hash="yyeQzmQ" data-pen-title="Untitled" data-preview="true" data-user="faykeltay-cyber"  data-prefill='{"title":"Untitled","tags":[],"scripts":[],"stylesheets":[]}'>
+  <pre data-lang="html">&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+&lt;meta charset="utf-8" />
+&lt;meta name="viewport" content="width=device-width,initial-scale=1" />
+&lt;title>Felicia Ann Kelley — Showcase&lt;/title>
+&lt;style>
+  :root{--accent:#06b6d4;--bg:#f7fbff;--card:#fff}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:0;background:linear-gradient(180deg,#eef7ff,#fff);color:#0b1220}
+  .wrap{max-width:1200px;margin:28px auto;padding:20px}
+  header{display:flex;align-items:center;gap:16px}
+  .avatar{width:84px;height:84px;border-radius:12px;background:linear-gradient(135deg,#06b6d4,#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px}
+  h1{margin:0;font-size:22px}
+  .lead{color:#374151;margin-top:6px}
+  .grid{display:grid;grid-template-columns:1fr 420px;gap:18px;margin-top:18px}
+  .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 8px 30px rgba(12,16,40,0.06)}
+  .section-title{font-size:16px;margin-bottom:10px}
+  pre{background:#f5f7fb;padding:10px;border-radius:8px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  label{display:flex;gap:8px;align-items:center}
+  input,select,button,textarea{padding:8px;border-radius:8px;border:1px solid #e6eef8}
+  button{background:var(--accent);color:white;border:none;cursor:pointer}
+  .muted{color:#64748b;font-size:13px}
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  th,td{padding:6px;border:1px solid #eef2f7;font-family:ui-monospace,monospace;font-size:13px;text-align:center}
+  .mono{font-family:ui-monospace,monospace}
+  .small{font-size:13px;color:#475569}
+  .flex{display:flex;gap:8px;align-items:center}
+  footer{margin-top:18px;color:#6b7280;font-size:13px;text-align:center}
+  canvas{width:100%;height:220px;border-radius:8px;background:#0b12202b;display:block}
+&lt;/style>
+&lt;/head>
+&lt;body>
+&lt;div class="wrap">
+  &lt;header>
+    &lt;div class="avatar">FAK&lt;/div>
+    &lt;div>
+      &lt;h1>Felicia Ann Kelley — Showcase&lt;/h1>
+      &lt;div class="lead">Multichain cipher maps • Steganographic artifacts • Byte-level cryptography • Visual crypto art&lt;/div>
+    &lt;/div>
+  &lt;/header>
+
+  &lt;div style="margin-top:16px" class="grid">
+    &lt;!-- left column: main tools & portfolio -->
+    &lt;div>
+      &lt;!-- About / Portfolio -->
+      &lt;div class="card">
+        &lt;div class="section-title">About / Portfolio&lt;/div>
+        &lt;p class="small">Researcher and artist combining blockchain data and steganography into cryptographic artifacts. Key interests: visualizing TXIDs, cipher mapping with PEMDAS, Little-Endian byte maps, PGP/OP_RETURN inscriptions, and multichain art.&lt;/p>
+        &lt;table>
+          &lt;tr>&lt;th>Role&lt;/th>&lt;th>Focus&lt;/th>&lt;/tr>
+          &lt;tr>&lt;td>Blockchain Research&lt;/td>&lt;td>TXID art, OP_RETURN tools&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>Cryptography&lt;/td>&lt;td>GCF mapping, PBKDF2/AES, HMAC&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>Design&lt;/td>&lt;td>Generative crypto artwork&lt;/td>&lt;/tr>
+        &lt;/table>
+        &lt;p class="small" style="margin-top:8px">&lt;strong>Contact&lt;/strong>: fkelley@status.blockchain.info (use public channels only) · Portfolio & experiments available locally&lt;/p>
+      &lt;/div>
+
+      &lt;!-- Crypto Tools -->
+      &lt;div class="card" style="margin-top:14px">
+        &lt;div class="section-title">Crypto Tools&lt;/div>
+
+        &lt;!-- Byte map -->
+        &lt;div>
+          &lt;div class="small">Byte map — &lt;span class="muted">Felicia Ann Kelley&lt;/span>&lt;/div>
+          &lt;table id="byteMap">
+            &lt;thead>&lt;tr>&lt;th>Char&lt;/th>&lt;th>ASCII&lt;/th>&lt;th>Hex&lt;/th>&lt;th>Scaled×256&lt;/th>&lt;th>ScaledHex&lt;/th>&lt;/tr>&lt;/thead>
+            &lt;tbody>&lt;/tbody>
+          &lt;/table>
+          &lt;div style="margin-top:8px" class="flex small">&lt;div>Normal Hex: &lt;span id="normalHex" class="mono" style="margin-left:6px">&lt;/span>&lt;/div>&lt;div>Little-endian: &lt;span id="littleHex" class="mono" style="margin-left:6px">&lt;/span>&lt;/div>&lt;/div>
+        &lt;/div>
+
+        &lt;hr>
+
+        &lt;!-- HMAC / salts
+ 
+
+
+
+-->
+        &lt;div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          &lt;div>
+            &lt;label>Client seed &lt;input id="clientSeedMini" type="text" placeholder="client seed">&lt;/label>
+            &lt;label>Server seed &lt;input id="serverSeedMini" type="text" placeholder="server seed">&lt;/label>
+            &lt;div style="margin-top:6px">&lt;button onclick="computeHMACMini()">Compute HMAC&lt;/button>&lt;/div>
+          &lt;/div>
+          &lt;div style="flex:1">
+            &lt;div class="small">HMAC-SHA256&lt;/div>
+            &lt;pre id="hmacMini" style="min-height:44px">&lt;/pre>
+            &lt;div class="small">MD5(f/k/a): &lt;span id="md5fk" class="mono">&lt;/span> · MD5(Felicia): &lt;span id="md5fel" class="mono">&lt;/span>&lt;/div>
+          &lt;/div>.
+          
+        &lt;!doctype html>
+&lt;html lang="en">
+&lt;head>
+&lt;meta charset="utf-8"/>
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"/>
+&lt;title>Multi-Chain Live Cipher & TXID Trace — Advanced&lt;/title>
+&lt;style>
+  :root{--accent:#06b6d4}
+  body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#f4f7fb;color:#071225;margin:0;padding:18px}
+  .wrap{max-width:1200px;margin:0 auto}
+  header{display:flex;align-items:center;gap:16px}
+  h1{margin:0;font-size:20px}
+  .grid{display:grid;grid-template-columns:1fr 420px;gap:14px;margin-top:16px}
+  .card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 8px 30px rgba(12,16,40,0.06)}
+  textarea,input,select,button{font-family:inherit;padding:8px;border-radius:8px;border:1px solid #e6eef8}
+  button{background:var(--accent);color:#fff;border:none;cursor:pointer}
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  th,td{padding:8px;border-bottom:1px solid #eef2f7;font-family:ui-monospace,monospace;font-size:13px;text-align:left}
+  .small{font-size:13px;color:#6b7280}
+  .progress{height:12px;background:#e6eef8;border-radius:8px;overflow:hidden}
+  .progress > i{display:block;height:100%;width:0;background:var(--accent)}
+  .tx-link{color:#0b61a4;text-decoration:underline;cursor:pointer}
+  pre{background:#fbfdff;padding:10px;border-radius:8px;overflow:auto}
+  .warn{color:#b45309}
+  .op-return-preview{background:#e1f5fe;padding:5px 10px;border-radius:4px;margin-top:5px;font-family:ui-monospace,monospace;display:none}
+  .btnToggle{font-size:12px;padding:4px 6px;border:1px solid #d0e3f5;background:#fff;color:#0b61a4;border-radius:4px;cursor:pointer;margin-4px 0}
+&lt;/style>
+&lt;/head>
+&lt;body>
+&lt;div class="wrap">
+  &lt;header>
+    &lt;h1>Multi-Chain Live Cipher & TXID Trace — Advanced&lt;/h1>
+    &lt;div style="flex:1">&lt;/div>
+    &lt;div class="small">API-key support & OP_RETURN preview enabled&lt;/div>
+  &lt;/header>
+  
+  &lt;div class="grid">
+    &lt;div class="card">
+      &lt;h3>Protocol & Settings&lt;/h3>
+      &lt;label class="small">Base client seed / phrase&lt;/label>
+      &lt;textarea id="basePhrase" rows="2">As long as they are happy I am too. I love my little family — Felicia Ann Kelley&lt;/textarea>
+      &lt;div style="display:flex;gap:8px;margin-top:8px">
+        &lt;label class="small" style="flex:1">Server seed/nonce&lt;br>&lt;input id="serverSeed" value="mskelley.btc.pool">&lt;/label>
+        &lt;label class="small" style="flex:1">Extra tags (separated by “|”):&lt;br>&lt;input id="extraTags" value="O.T.N.C.|UNCLE_BLOCK">&lt;/input>&lt;/label>
+      &lt;/div>
+      &lt;div style="margin-top:8px">
+        &lt;label class="small">Explorer API keys (optional):&lt;br>
+          &lt;input id="apiKeyBlockchair" placeholder="Blockchair API key (optional)" style="width:100%">
+          &lt;input id="apiKeyEtherscan" placeholder="Etherscan API key (optional)" style="width:100%;margin-top:6px">
+        &lt;/label>
+      &lt;/div>
+      &lt;div style="margin-top:10px" class="small">
+        Chains to run (format: Name:key)&lt;br>
+      &lt;/div>
+      &lt;textarea id="chainsList" rows="8" class="small" style="margin-top:6px">
+Bitcoin:bitcoin
+Dogecoin:dogecoin
+Litecoin:litecoin
+Dash:dash
+Stratis:stratis
+Stratus:stratus
+BitcoinCash:bitcoin-cash
+BTG:bitcoingold
+BSV:bitcoin-sv
+Ethereum:ethereum
+EthereumClassic:ethereum-classic
+XRP:xrp
+XLM:stellar
+TRON:tron
+BTT:tron-btt
+&lt;/textarea>
+      &lt;div style="margin-top:10px" class="controls">
+        &lt;button id="runBtn">Start Live Trace&lt;/button>
+        &lt;button id="stopBtn" disabled>Stop&lt;/button>
+        &lt;button id="exportBtn">Download JSON&lt;/button>
+      &lt;/div>
+      &lt;div style="margin-top:10px">
+        &lt;div class="progress">&lt;i id="progBar">&lt;/i>&lt;/div>
+        &lt;div id="status" class="small" style="margin-top:6px">Idle&lt;/div>
+      &lt;/div>
+      &lt;h3 style="margin-top:12px">Trace Table&lt;/h3>
+      &lt;div style="overflow:auto;max-height:380px">
+        &lt;table id="traceTable">
+          &lt;thead>&lt;tr>&lt;th>Chain&lt;/th>&lt;th>Hash (HMAC 256-bit)&lt;/th>&lt;th>Matches (TXID → block / time / value + OP_RETURN preview)&lt;/th>&lt;/tr>&lt;/thead>
+          &lt;tbody>&lt;/tbody>
+        &lt;/table>
+      &lt;/div>
+      &lt;div style="margin-top:12px" class="small">
+        Notes: Use API keys for higher volume, some endpoints may still require proxy due to CORS.
+      &lt;/div>
+    &lt;/div>
+
+    &lt;aside class="card">
+      &lt;h3>Run Summary & Quick Tools&lt;/h3>
+      &lt;div class="small">Last kernel run output & quick lookup panel.&lt;/div>
+      &lt;pre id="runOut">No run yet.&lt;/pre>
+      &lt;div style="margin-top:8px">
+        &lt;label class="small">Quick lookup (paste txid or hash)&lt;/label>
+        &lt;div style="display:flex;gap:8px;margin-top:6px">
+          &lt;input id="quickChain" placeholder="chain key (e.g. bitcoin)" style="width:100px">
+          &lt;input id="quickTx" placeholder="txid or hash" style="flex:1">
+          &lt;button id="quickBtn">Lookup&lt;/button>
+        &lt;/div>
+        &lt;pre id="quickOut" style="margin-top:8px">—&lt;/pre>
+      &lt;/div>
+      &lt;div style="margin-top:10px" class="small">
+        CORS / limits tips:&lt;br>
+        • For Blockchair, use many chain keys and pause delays.&lt;br>
+        • For Etherscan/TronScan, add API key if required.&lt;br>
+      &lt;/div>
+    &lt;/aside>
+  &lt;/div>
+&lt;/div>
+
+&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js">&lt;/script>
+&lt;script>
+/* Utility functions */
+const el = (sel) => document.querySelector(sel);
+const setStatus = (s) => el('#status').textContent = s;
+const updateProgress = (p) => el('#progBar').style.width = Math.round(p*100) + '%';
+function utf8FromHex(hex){ 
+  try {
+    return decodeURIComponent(escape(hex.match(/.{1,2}/g).map(h=>String.fromCharCode(parseInt(h,16))).join('')));
+  } catch(e){ return '[decode error]'; }
+}
+function makeChainLink(chainKey, txid){
+  const ck = chainKey.toLowerCase();
+  const base = (ck.includes('ethereum') ? 'https://etherscan.io/tx/' : 
+                ck.includes('trc') || ck.includes('tron') ? 'https://tronscan.org/#/transaction/' :
+                `https://blockchair.com/${ck}/transaction/${txid}`);
+  return `&lt;a href="${base}${txid}" target="_blank" class="tx-link">${txid}&lt;/a>`;
+}
+
+/* Search functions */
+async function fetchBlockchair(chainKey, hexHash, apiKey){
+  const url = `https://api.blockchair.com/${chainKey}/transactions?q=script_hex(${hexHash})${apiKey?`&key=${apiKey}`:''}`;
+  try {
+    const r = await fetch(url);
+    if(!r.ok) return {error:`HTTP ${r.status}`, hits:[]};
+    const j = await r.json();
+    const hits = (j.data || []).map(d => {
+      const t = d.transaction || d;
+      return {
+        txid: t.hash,
+        block: t.block_id,
+        time: t.time,
+        value: t.output_total ? t.output_total/1e8 : null
+      };
+    });
+    return {error:null, hits};
+  } catch(e){
+    return {error:e.message, hits:[]};
+  }
+}
+
+async function searchChain(chainKey, hexHash, apiKeys){
+  // First try blockchair if chainKey fits
+  const bcRes = await fetchBlockchair(chainKey, hexHash, apiKeys.blockchair);
+  if(bcRes.error === null) return bcRes;
+  // Fallbacks: for ethereum/tron etc. (not implemented fully – you may add endpoints)
+  return bcRes;
+}
+
+/* Main flow */
+let controller = {stop:false};
+
+async function runKernel(){
+  controller.stop = false;
+  el('#runBtn').disabled = true;
+  el('#stopBtn').disabled = false;
+  setStatus('Starting run…');
+  updateProgress(0);
+
+  const basePhrase = el('#basePhrase').value.trim();
+  const serverSeed = el('#serverSeed').value.trim();
+  const extraTags = el('#extraTags').value.trim();
+  const apiKeys = {blockchair: el('#apiKeyBlockchair').value.trim(), etherscan: el('#apiKeyEtherscan').value.trim()};
+  const chains = el('#chainsList').value.trim().split(/\r?\n/).map(l=>l.trim()).filter(Boolean)
+                   .map(line=>{
+                     const [nm,key] = line.split(':').map(s=>s.trim());
+                     return {name:nm, key:key || nm.toLowerCase()};
+                   });
+
+  const tbody = el('#traceTable tbody');
+  tbody.innerHTML = '';
+
+  const total = chains.length;
+  let done = 0;
+  const results = {timestamp: new Date().toISOString(), basePhrase, serverSeed, extraTags, entries: []};
+
+  for(const c of chains){
+    if(controller.stop) break;
+    setStatus(`Processing ${c.name} (${done+1}/${total})`);
+    const input = `${basePhrase}|${c.name}|${extraTags}`;
+    const hash = CryptoJS.HmacSHA256(input, serverSeed).toString(CryptoJS.enc.Hex);
+
+    const row = document.createElement('tr');
+    row.innerHTML = `&lt;td>${c.name}&lt;/td>&lt;td class="mono">${hash}&lt;/td>&lt;td id="match_${done}">searching…&lt;/td>`;
+    tbody.appendChild(row);
+
+    const res = await searchChain(c.key, hash, apiKeys);
+    if(res.error){
+      document.getElementById(`match_${done}`).innerHTML = `&lt;span class="warn">Error: ${res.error}&lt;/span>`;
+      results.entries.push({chain:c.name,key:c.key,hash,error:res.error,hits:[]});
+    } else {
+      if(res.hits.length === 0){
+        document.getElementById(`match_${done}`).textContent = '—';
+        results.entries.push({chain:c.name,key:c.key,hash,error:null,hits:[]});
+      } else {
+        const html = res.hits.map(h=>{
+          return `&lt;div>${makeChainLink(c.key,h.txid)}&lt;br>&lt;div class="small">blk:${h.block} time:${h.time} val:${h.value}&lt;/div>&lt;button class="btnToggle" onclick="this.nextElementSibling.style.display = (this.nextElementSibling.style.display==='block'?'none':'block')">Show OP_RETURN&lt;/button>&lt;div class="op-return-preview">${h.txid}&lt;/div>&lt;/div>`;
+        }).join('&lt;hr style="border:none;border-top:1px dashed #eee;margin:6px 0">');
+        document.getElementById(`match_${done}`).innerHTML = html;
+        results.entries.push({chain:c.name,key:c.key,hash,error:null,hits:res.hits});
+      }
+    }
+
+    done++;
+    updateProgress(done/total);
+    await new Promise(r=>setTimeout(r,300));
+  }
+
+  if(controller.stop) setStatus('Stopped by user');
+  else setStatus(`Completed (${done}/${total})`);
+  el('#runBtn').disabled = false;
+  el('#stopBtn').disabled = true;
+  el('#runOut').textContent = JSON.stringify(results,null,2);
+  window.__liveTraceResults = results;
+}
+
+el('#runBtn').addEventListener('click', runKernel);
+el('#stopBtn').addEventListener('click', ()=>{controller.stop=true});
+el('#exportBtn').addEventListener('click', ()=>{
+  const R = window.__liveTraceResults || {};
+  if(!R.entries){ alert('Run first'); return; }
+  const blob = new Blob([JSON.stringify(R,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'multi_chain_trace_advanced.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+});
+el('#quickBtn').addEventListener('click', async ()=>{
+  const chainKey = el('#quickChain').value.trim();
+  const tx = el('#quickTx').value.trim();
+  if(!chainKey || !tx){ alert('Enter chain & txid'); return; }
+  el('#quickOut').textContent = 'Fetching…';
+  try{
+    const url = `https://api.blockchair.com/${chainKey}/dashboards/transaction/${tx}?key=${apiKeys.blockchair}`;
+    const r = await fetch(url);
+    if(!r.ok){ el('#quickOut').textContent = 'HTTP '+r.status; return;}
+    const j = await r.json();
+    el('#quickOut').textContent = JSON.stringify(j.data || j, null,2);
+  }catch(e){ el('#quickOut').textContent = 'Error: ' + e.message;}
+});
+&lt;/script>
+&lt;/body>
+&lt;/html>  
+          
+        &lt;/div>
+
+        &lt;hr>
+
+        &lt;!-- Encrypt / nonce -->
+        &lt;div>
+          &lt;label>Passphrase &lt;input id="passMini" type="password" placeholder="passphrase">&lt;/label>
+          &lt;label>Nonce (default 8) &lt;input id="nonceMini" type="text" placeholder="8">&lt;/label>
+          &lt;div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+            &lt;select id="saltChoiceMini">
+              &lt;option value="rawGCF">Raw GCF&lt;/option>
+              &lt;option value="scaledGCF">Scaled GCF&lt;/option>
+              &lt;option value="md5Felicia">MD5(Felicia)&lt;/option>
+              &lt;option value="hmac" selected>HMAC (if computed)&lt;/option>
+            &lt;/select>
+            &lt;button onclick="encryptMini()">Encrypt&lt;/button>
+            &lt;button onclick="decryptMini()">Decrypt pasted JSON&lt;/button>
+          &lt;/div>
+          &lt;div style="margin-top:8px">
+            &lt;div class="small">Encrypted JSON&lt;/div>
+            &lt;pre id="encOutMini">&lt;/pre>
+            &lt;div style="margin-top:6px">&lt;button onclick="copyText('encOutMini')">Copy&lt;/button>&lt;/div>
+          &lt;/div>
+        &lt;/div>&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+&lt;meta charset="UTF-8">
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  &lt;title>Blockchain OP_RETURN Phrase Search&lt;/title>
+&lt;style>
+body { font-family: Inter, sans-serif; background:#f0f2f5; padding:20px; }
+h1 { color:#0b1220; }
+textarea { width:100%; height:80px; margin-bottom:10px; font-family: monospace; }
+button { padding:10px 15px; border-radius:8px; background:#06b6d4; color:#fff; border:none; cursor:pointer; margin-right:10px; }
+button:hover { background:#0da5bc; }
+pre { background:#fff; padding:10px; border-radius:6px; overflow-x:auto; max-height:400px; white-space: pre-wrap; }
+.progress-container { width:100%; background:#ddd; border-radius:6px; margin-bottom:10px; height:20px; }
+.progress-bar { width:0%; height:100%; background:#06b6d4; border-radius:6px; }
+&lt;/style>
+&lt;/head>&lt;!doctype html>
+&lt;html lang="en">
+&lt;head>
+&lt;meta charset="utf-8"/>
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"/>
+&lt;title>O.T.N.C + Uncle Block Multi-Chain Protocol Dashboard&lt;/title>
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap">
+&lt;style>
+  :root{--accent:#06b6d4;--muted:#64748b}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial, sans-serif;margin:0;background:#f6f9fc;color:#071225}
+  .wrap{max-width:1200px;margin:18px auto;padding:18px}
+  header{display:flex;align-items:center;gap:12px}
+  h1{margin:0;font-size:20px}
+  .lead{color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:1fr 420px;gap:14px;margin-top:14px}
+  .card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 8px 30px rgba(10,14,30,0.06)}
+  textarea,input,select,button{font-family:inherit;padding:8px;border-radius:8px;border:1px solid #e6eef8}
+  button{background:var(--accent);color:#fff;border:none;cursor:pointer}
+  .small{font-size:13px;color:var+`
